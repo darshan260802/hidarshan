@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darshan Patel — Software Engineer</title>
+<meta name="description" content="Darshan Patel is a software engineer in Ahmedabad building local-first dashboards, learning tools and calm little apps with React, TypeScript, Node and Go.">
+<meta property="og:title" content="Darshan Patel — Software Engineer">
+<meta property="og:description" content="Tools built out of data you already have: SQL Playground, Claude Dash, cursor-dash, Unloop, Drive Gallery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23233bd1'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-style='italic' text-anchor='middle' fill='%23f4f1ea'%3Edp%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f4f1ea;
+  --paper-2: #ebe7dc;
+  --card: #fbfaf6;
+  --ink: #17150f;
+  --ink-2: #4a463d;
+  --muted: #7a7466;
+  --rule: #d8d2c3;
+  --rule-hi: #b9b19e;
+  --accent: #233bd1;
+  --accent-soft: rgba(35, 59, 209, .08);
+  --ok: #1f8a4c;
+  --shadow: 0 1px 0 rgba(23,21,15,.04), 0 18px 40px -24px rgba(23,21,15,.35);
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --gutter: clamp(16px, 4vw, 48px);
+  --max: 1200px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper: #0f1013;
+  --paper-2: #16171c;
+  --card: #15161b;
+  --ink: #ecebe5;
+  --ink-2: #b9b6ad;
+  --muted: #858174;
+  --rule: #26272e;
+  --rule-hi: #3a3b44;
+  --accent: #8f9cff;
+  --accent-soft: rgba(143, 156, 255, .10);
+  --ok: #4cc27f;
+  --shadow: 0 1px 0 rgba(0,0,0,.3), 0 24px 48px -24px rgba(0,0,0,.8);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  transition: background-color .3s ease, color .3s ease;
+  overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+::selection { background: var(--accent); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.muted { color: var(--muted); }
+.serif { font-family: var(--serif); font-weight: 400; }
+p, li, h1, h2, h3, dd, td { overflow-wrap: break-word; }
+
+/* ---------- header ---------- */
+.top {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter: blur(10px) saturate(140%); -webkit-backdrop-filter: blur(10px) saturate(140%);
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.top.scrolled { border-bottom-color: var(--rule); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+.mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 500; }
+.mark-glyph {
+  width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--paper);
+  display: grid; place-items: center; font: italic 19px/1 var(--serif); padding-bottom: 2px;
+}
+.nav { display: flex; align-items: center; gap: 4px; }
+.nav a { text-decoration: none; padding: 6px 10px; border-radius: 6px; color: var(--ink-2); font-size: 14px; }
+.nav a:hover { color: var(--ink); background: var(--paper-2); }
+.theme-btn {
+  width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--rule); background: transparent;
+  color: var(--ink); cursor: pointer; display: grid; place-items: center; margin-left: 6px;
+}
+.theme-btn:hover { border-color: var(--rule-hi); }
+.theme-btn .moon { display: none; }
+:root[data-theme="dark"] .theme-btn .sun { display: none; }
+:root[data-theme="dark"] .theme-btn .moon { display: block; }
+@media (max-width: 640px) { .nav a:not(.keep) { display: none; } }
+
+/* ---------- hero ---------- */
+.hero { padding: clamp(56px, 10vw, 120px) 0 56px; }
+.status { display: flex; align-items: baseline; gap: 10px; color: var(--ink-2); line-height: 1.6; }
+.status .dot { flex: none; transform: translateY(-1px); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 18%, transparent); }
+.hero h1 {
+  font: 400 clamp(46px, 8.4vw, 118px)/.95 var(--serif); letter-spacing: -.02em;
+  margin: 28px 0 0; max-width: 13ch;
+}
+.hero h1 em { color: var(--accent); }
+.hero .lede { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; color: var(--ink-2); max-width: 58ch; margin: 28px 0 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 10px;
+  font: 500 14px/1 var(--sans); text-decoration: none; cursor: pointer; border: 1px solid var(--rule-hi);
+  background: transparent; color: var(--ink); transition: transform .15s, background .15s, border-color .15s;
+}
+.btn:hover { border-color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+.readout {
+  margin-top: clamp(48px, 7vw, 80px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.readout > div { padding: 18px 20px 18px 0; min-width: 0; }
+.readout > div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+.readout .v { font: 400 clamp(30px, 3.4vw, 42px)/1.05 var(--serif); }
+.readout .k { margin-top: 6px; color: var(--muted); }
+@media (max-width: 720px) {
+  .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .readout > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .readout > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}
+
+/* ---------- section scaffolding ---------- */
+section { scroll-margin-top: 70px; }
+.sec { padding: clamp(64px, 9vw, 112px) 0 0; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--ink); }
+.sec-head h2 { font: 400 clamp(36px, 5vw, 60px)/1 var(--serif); margin: 8px 0 0; letter-spacing: -.01em; }
+.sec-head .mono { color: var(--muted); }
+@media (max-width: 640px) { .sec-head { grid-template-columns: minmax(0, 1fr); } }
+.sec-intro { max-width: 62ch; color: var(--ink-2); font-size: 17px; margin: 24px 0 0; }
+
+/* ---------- through-line diagram ---------- */
+.flow-wrap { margin-top: 36px; border: 1px solid var(--rule); border-radius: 16px; background: var(--card); padding: clamp(16px, 3vw, 32px); }
+.flow-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.flow-scroll svg { min-width: 720px; width: 100%; }
+.flow-hint { display: none; margin-top: 10px; color: var(--muted); }
+@media (max-width: 760px) { .flow-hint { display: block; } }
+.flow text { font-family: var(--mono); font-size: 13px; fill: var(--ink); }
+.flow .col { font-size: 11px; letter-spacing: .1em; fill: var(--muted); }
+.flow .src rect { fill: var(--paper-2); stroke: var(--rule); }
+.flow .tool rect { fill: var(--ink); }
+.flow .tool text { fill: var(--paper); font-family: var(--sans); font-weight: 500; font-size: 14px; }
+.flow .stay rect { fill: var(--accent-soft); stroke: color-mix(in srgb, var(--accent) 40%, transparent); }
+.flow .stay text { fill: var(--accent); }
+.flow .edge { stroke: var(--rule-hi); stroke-width: 1.5; fill: none; }
+.flow .edge.out { stroke: var(--accent); stroke-dasharray: 4 4; }
+.flow .arrow { fill: var(--rule-hi); }
+.flow .arrow.out { fill: var(--accent); }
+.flow g[id]:hover rect { filter: brightness(1.04); }
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 32px; border-top: 1px solid var(--rule); }
+.principles > div { padding: 22px 24px 0 0; min-width: 0; }
+.principles > div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
+.principles h3 { font: 500 16px/1.3 var(--sans); margin: 8px 0 6px; }
+.principles p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.principles .mono { color: var(--accent); }
+@media (max-width: 820px) {
+  .principles { grid-template-columns: minmax(0, 1fr); }
+  .principles > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); margin-top: 22px; }
+}
+
+/* ---------- work index ---------- */
+.index { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.index td { padding: 16px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+.index tr { cursor: pointer; }
+.index tr:hover .iname { color: var(--accent); }
+.index .ino { width: 56px; color: var(--muted); }
+.index .iname { font: 400 clamp(24px, 3vw, 34px)/1.1 var(--serif); transition: color .15s; }
+.index .iname a { text-decoration: none; }
+.index .idesc { color: var(--ink-2); font-size: 15px; padding-left: 24px; }
+.index .iyear { text-align: right; color: var(--muted); white-space: nowrap; padding-left: 16px; }
+@media (max-width: 760px) {
+  .index .idesc { display: none; }
+  .index .ino { width: 40px; }
+}
+
+/* ---------- project ---------- */
+.project { padding-top: clamp(64px, 8vw, 104px); }
+.p-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: end; }
+.p-head .mono { color: var(--muted); }
+.p-head h3 { font: 400 clamp(40px, 6vw, 76px)/.95 var(--serif); margin: 10px 0 0; letter-spacing: -.015em; }
+.p-head .tag { grid-column: 1 / -1; font-size: clamp(18px, 1.8vw, 22px); color: var(--ink-2); max-width: 46ch; margin: 14px 0 0; line-height: 1.4; }
+.p-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 56px); margin-top: 32px; align-items: start; }
+.p-body.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.p-body.flip .media { order: 2; }
+@media (max-width: 900px) {
+  .p-body, .p-body.flip { grid-template-columns: minmax(0, 1fr); }
+  .p-body.flip .media { order: 0; }
+}
+.media { min-width: 0; }
+.frame {
+  border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); background: #0b0b0c;
+  box-shadow: var(--shadow);
+}
+.frame .chrome { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: #1a1a1d; border-bottom: 1px solid #2a2a2e; }
+.frame .chrome i { width: 9px; height: 9px; border-radius: 50%; background: #3a3a40; display: block; }
+.frame .chrome span { margin-left: 10px; font: 11px/1 var(--mono); color: #8a8a92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.frame img { width: 100%; height: auto; }
+.frame img#sqlShot { aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.shots-tabs { display: flex; gap: 4px; margin-top: 12px; flex-wrap: wrap; }
+.shots-tabs button {
+  font: 500 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted);
+  background: none; border: 1px solid transparent; border-radius: 7px; padding: 8px 10px; cursor: pointer;
+}
+.shots-tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--rule-hi); background: var(--card); }
+.caption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; margin-top: 16px; background: var(--card); }
+.stats > div { padding: 14px 16px; min-width: 0; border-right: 1px solid var(--rule); margin-right: -1px; }
+.stats .v { font: 400 28px/1 var(--serif); }
+.stats .k { margin-top: 6px; color: var(--muted); font-size: 11px; }
+.details { min-width: 0; }
+.details h4 { margin: 0 0 12px; color: var(--muted); font-weight: 400; }
+.details ul { list-style: none; padding: 0; margin: 0; }
+.details li { position: relative; padding: 0 0 14px 22px; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; }
+.details li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 10px; height: 1px; background: var(--accent); }
+.details li strong { color: var(--ink); font-weight: 500; }
+code, .code { font-family: var(--mono); font-size: .88em; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 5px; padding: 1px 5px; color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { font: 12px/1 var(--mono); padding: 6px 9px; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink-2); white-space: nowrap; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.links a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; text-decoration: none; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--rule-hi); }
+.links a:hover { border-color: var(--ink); }
+.links a.live { background: var(--accent); color: #fff; border-color: var(--accent); }
+:root[data-theme="dark"] .links a.live { color: #0f1013; }
+.install {
+  display: flex; align-items: center; gap: 10px; margin-top: 18px; padding: 10px 10px 10px 14px;
+  border-radius: 10px; background: var(--ink); color: var(--paper); min-width: 0;
+}
+.install code { background: none; border: 0; padding: 0; color: inherit; font-size: 13px; flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.install code::-webkit-scrollbar { display: none; }
+.install .prompt { color: color-mix(in srgb, var(--paper) 55%, transparent); font: 13px/1 var(--mono); }
+.copy { flex: none; font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink); background: var(--paper); border: 0; border-radius: 6px; padding: 8px 10px; cursor: pointer; }
+
+/* illustrated frames */
+.illo { border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); box-shadow: var(--shadow); }
+.illo svg { width: 100%; }
+
+/* ---------- experience ---------- */
+.xp { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
+.xp-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 24px; padding: 32px 0; border-bottom: 1px solid var(--rule); }
+.xp-row .when { color: var(--muted); }
+.xp-row h3 { font: 400 32px/1.1 var(--serif); margin: 8px 0 2px; }
+.xp-row .role { color: var(--ink-2); font-size: 15px; }
+.xp-row ul { margin: 0; padding: 0; list-style: none; }
+.xp-row li { position: relative; padding: 0 0 10px 22px; color: var(--ink-2); font-size: 15.5px; }
+.xp-row li::before { content: ""; position: absolute; left: 2px; top: .75em; width: 10px; height: 1px; background: var(--rule-hi); }
+@media (max-width: 760px) { .xp-row { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+.side-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+@media (max-width: 760px) { .side-grid { grid-template-columns: minmax(0, 1fr); } }
+.panel { border: 1px solid var(--rule); border-radius: 14px; background: var(--card); padding: 22px; min-width: 0; }
+.panel h4 { margin: 0 0 14px; color: var(--muted); font-weight: 400; }
+.pkg { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); text-decoration: none; }
+.pkg:first-of-type { border-top: 0; }
+.pkg span:first-child { font: 14px/1.3 var(--mono); min-width: 0; overflow-wrap: anywhere; }
+.pkg:hover span:first-child { color: var(--accent); }
+.pkg .ver { color: var(--muted); font: 12px/1 var(--mono); white-space: nowrap; }
+.stack-groups { display: grid; gap: 14px; }
+.stack-groups div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.stack-groups .mono { color: var(--muted); font-size: 11px; }
+.stack-groups p { margin: 0; font-size: 15px; color: var(--ink-2); }
+
+/* ---------- contact ---------- */
+.contact { padding: clamp(80px, 11vw, 140px) 0 48px; }
+.contact .big {
+  display: block; font: 400 clamp(22px, 7vw, 96px)/1.05 var(--serif); letter-spacing: -.02em; text-decoration: none;
+  margin-top: 22px; white-space: nowrap; transition: color .2s;
+}
+.contact .big:hover { color: var(--accent); }
+.contact .big em { color: var(--accent); }
+.foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--muted); }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--ink); }
+.foot nav { display: flex; gap: 18px; flex-wrap: wrap; }
+
+/* reveal */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rv { opacity: 1; transform: none; transition: none; }
+}
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: var(--paper); font: 13px/1 var(--mono); padding: 12px 16px; border-radius: 10px; transition: .25s; pointer-events: none; z-index: 50; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+<script>
+  // Theme before paint: saved choice, else OS preference.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("dp-theme"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Darshan Patel, back to top"><span class="mark-glyph">dp</span><span>Darshan Patel</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#approach">Approach</a>
+      <a href="#work" class="keep">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact" class="keep">Contact</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">
+        <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="status mono"><span class="dot" aria-hidden="true"></span><span>Software engineer · SDE-II at Anblicks · Ahmedabad, IN</span></div>
+    <h1>I build tools out of <em>data you already&nbsp;have.</em></h1>
+    <p class="lede">I'm Darshan — 3.5+ years of React, TypeScript and Node at work, and a habit of building things on the side. Lately that means dashboards that read the logs your tools already write, a SQL classroom running on real MySQL, and small apps that work without an account. Nothing leaves your machine unless you ask it to.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See the work
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn" href="assets/darshan-patel-resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <a class="btn" href="https://github.com/darshan260802" target="_blank" rel="noopener">GitHub</a>
+    </div>
+
+    <div class="readout">
+      <div><div class="v">3.5+</div><div class="k mono">Years shipping</div></div>
+      <div><div class="v">4</div><div class="k mono">Packages on npm</div></div>
+      <div><div class="v">1.7M</div><div class="k mono">Rows to practise on</div></div>
+      <div><div class="v">0</div><div class="k mono">Accounts required*</div></div>
+    </div>
+    <p class="muted" style="font-size:13px;margin:10px 0 0">* for four of the five projects below. SQL Playground needs one only if you want your own writable database.</p>
+  </div>
+</section>
+
+<!-- ============ APPROACH ============ -->
+<section class="sec" id="approach">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="mono muted">The through-line</div><h2>Start from what's already there</h2></div>
+      <div class="mono">5 projects · 5 data sources</div>
+    </div>
+    <p class="sec-intro rv">Every project below began with a question about data that already existed somewhere — a log folder, a SQLite file, a Drive folder, a browser's storage. The work is reading it carefully and deciding, on purpose, where it's allowed to go.</p>
+
+    <div class="flow-wrap rv">
+      <div class="flow-scroll">
+      <svg class="flow" viewBox="0 0 960 400" role="img" aria-labelledby="flowTitle flowDesc">
+        <title id="flowTitle">Where each project's data comes from and where it stays</title>
+        <desc id="flowDesc">Claude Dash reads Claude Code logs and stays on localhost. cursor-dash reads Cursor's SQLite read-only and stays on localhost. SQL Playground serves a MySQL 8 dataset and gives each learner a private copy. Unloop uses browser storage and stays on the device. Drive Gallery reads a Google Drive folder and produces a share link.</desc>
+        <defs>
+          <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0 0 8 4 0 8z"/></marker>
+          <marker id="ahOut" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow out" d="M0 0 8 4 0 8z"/></marker>
+        </defs>
+        <text class="col" x="20" y="22">ALREADY THERE</text>
+        <text class="col" x="390" y="22">WHAT I BUILT</text>
+        <text class="col" x="690" y="22">WHERE IT STAYS</text>
+
+        <!-- row 1 -->
+        <g id="flow-claude"><title>Claude Dash: ~/.claude JSONL logs to localhost</title>
+          <g class="src"><rect x="20" y="42" width="290" height="50" rx="10"/><text x="38" y="72">~/.claude/**/*.jsonl</text></g>
+          <path class="edge" d="M310 67H382" marker-end="url(#ah)"/>
+          <g class="tool"><rect x="390" y="42" width="220" height="50" rx="10"/><text x="410" y="72">Claude Dash</text></g>
+          <path class="edge" d="M610 67H682" marker-end="url(#ah)"/>
+          <g class="stay"><rect x="690" y="42" width="250" height="50" rx="10"/><text x="708" y="72">127.0.0.1 only</text></g>
+        </g>
+        <!-- row 2 -->
+        <g id="flow-cursor"><title>cursor-dash: Cursor SQLite stores, read-only, to localhost</title>
+          <g class="src"><rect x="20" y="112" width="290" height="50" rx="10"/><text x="38" y="142">Cursor's state.vscdb</text></g>
+          <path class="edge" d="M310 137H382" marker-end="url(#ah)"/>
+          <g class="tool"><rect x="390" y="112" width="220" height="50" rx="10"/><text x="410" y="142">cursor-dash</text></g>
+          <path class="edge" d="M610 137H682" marker-end="url(#ah)"/>
+          <g class="stay"><rect x="690" y="112" width="250" height="50" rx="10"/><text x="708" y="142">read-only, local</text></g>
+        </g>
+        <!-- row 3 -->
+        <g id="flow-sql"><title>SQL Playground: MySQL 8 dataset to a private copy per learner</title>
+          <g class="src"><rect x="20" y="182" width="290" height="50" rx="10"/><text x="38" y="212">MySQL 8 · 1.7M rows</text></g>
+          <path class="edge" d="M310 207H382" marker-end="url(#ah)"/>
+          <g class="tool"><rect x="390" y="182" width="220" height="50" rx="10"/><text x="410" y="212">SQL Playground</text></g>
+          <path class="edge" d="M610 207H682" marker-end="url(#ah)"/>
+          <g class="stay"><rect x="690" y="182" width="250" height="50" rx="10"/><text x="708" y="212">your private copy</text></g>
+        </g>
+        <!-- row 4 -->
+        <g id="flow-unloop"><title>Unloop: browser storage stays on the device</title>
+          <g class="src"><rect x="20" y="252" width="290" height="50" rx="10"/><text x="38" y="282">localStorage</text></g>
+          <path class="edge" d="M310 277H382" marker-end="url(#ah)"/>
+          <g class="tool"><rect x="390" y="252" width="220" height="50" rx="10"/><text x="410" y="282">Unloop</text></g>
+          <path class="edge" d="M610 277H682" marker-end="url(#ah)"/>
+          <g class="stay"><rect x="690" y="252" width="250" height="50" rx="10"/><text x="708" y="282">this device, offline</text></g>
+        </g>
+        <!-- row 5: the one that leaves, on purpose -->
+        <g id="flow-drive"><title>Drive Gallery: a Drive folder becomes a share link, on purpose</title>
+          <g class="src"><rect x="20" y="322" width="290" height="50" rx="10"/><text x="38" y="352">a Google Drive folder</text></g>
+          <path class="edge" d="M310 347H382" marker-end="url(#ah)"/>
+          <g class="tool"><rect x="390" y="322" width="220" height="50" rx="10"/><text x="410" y="352">Drive Gallery</text></g>
+          <path class="edge out" d="M610 347H682" marker-end="url(#ahOut)"/>
+          <g class="stay"><rect x="690" y="322" width="250" height="50" rx="10"/><text x="708" y="352">a link you share ↗</text></g>
+        </g>
+      </svg>
+      </div>
+      <div class="flow-hint mono">← scroll the diagram →</div>
+    </div>
+
+    <div class="principles rv">
+      <div><div class="mono">01 · Read, don't collect</div><h3>Use the record that exists</h3><p>Claude Code and Cursor already log everything. The dashboards read those files instead of asking you to send them anywhere.</p></div>
+      <div><div class="mono">02 · Label the uncertainty</div><h3>Say how sure a number is</h3><p>cursor-dash tags every token count as measured, reported or estimated, and shows "unpriced" instead of a silent $0.</p></div>
+      <div><div class="mono">03 · Sharing is a choice</div><h3>Nothing leaves by default</h3><p>When data does go out — a tunnel, a gallery link — it's because you pressed a button, and it's scoped to what you picked.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="mono muted">Selected work</div><h2>Five things I built</h2></div>
+      <div class="mono">2026</div>
+    </div>
+    <table class="index rv" aria-label="Project index">
+      <tbody>
+        <tr data-go="p-sql"><td class="ino mono">01</td><td class="iname"><a href="#p-sql">SQL Playground</a></td><td class="idesc">A MySQL classroom on real data</td><td class="iyear mono">Oct–Nov</td></tr>
+        <tr data-go="p-claude"><td class="ino mono">02</td><td class="iname"><a href="#p-claude">Claude Dash</a></td><td class="idesc">Cost and replay for Claude Code</td><td class="iyear mono">Aug</td></tr>
+        <tr data-go="p-cursor"><td class="ino mono">03</td><td class="iname"><a href="#p-cursor">cursor-dash</a></td><td class="idesc">Every Cursor session, read-only</td><td class="iyear mono">Aug</td></tr>
+        <tr data-go="p-unloop"><td class="ino mono">04</td><td class="iname"><a href="#p-unloop">Unloop</a></td><td class="idesc">Puzzle breaks with no score</td><td class="iyear mono">Sep</td></tr>
+        <tr data-go="p-drive"><td class="ino mono">05</td><td class="iname"><a href="#p-drive">Drive Gallery</a></td><td class="idesc">A Drive folder, made shareable</td><td class="iyear mono">Jan</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 01 SQL Playground -->
+    <article class="project" id="p-sql">
+      <div class="p-head rv">
+        <div><div class="mono">01 · Self-hosted web app · Oct–Nov 2026</div><h3>SQL Playground</h3></div>
+        <p class="tag">A MySQL classroom: practise on 1.7 million realistic rows, then break your own private copy of the database.</p>
+      </div>
+      <div class="p-body">
+        <div class="media rv">
+          <div class="frame">
+            <div class="chrome"><i></i><i></i><i></i><span id="sqlUrl">sql-playground · /playground</span></div>
+            <img id="sqlShot" src="assets/sqlp-playground.jpg" alt="SQL Playground editor with a revenue-by-country query and its results grid" width="1440" height="900" loading="lazy">
+          </div>
+          <div class="shots-tabs" role="tablist" aria-label="SQL Playground screenshots">
+            <button role="tab" aria-selected="true" data-src="assets/sqlp-playground.jpg" data-url="sql-playground · /playground" data-alt="SQL Playground editor with a revenue-by-country query and its results grid">Playground</button>
+            <button role="tab" aria-selected="false" data-src="assets/sqlp-lesson.jpg" data-url="sql-playground · /learn/lesson" data-alt="A lesson page with an auto-checked exercise">Lesson</button>
+            <button role="tab" aria-selected="false" data-src="assets/sqlp-mobile.jpg" data-url="sql-playground · phone layouts" data-alt="Phone layouts showing one region at a time with a bottom bar">Phone</button>
+          </div>
+          <div class="stats">
+            <div><div class="v">1.7M</div><div class="k mono">Rows</div></div>
+            <div><div class="v">33</div><div class="k mono">Lessons</div></div>
+            <div><div class="v">136</div><div class="k mono">Checked exercises</div></div>
+            <div><div class="v">~10s</div><div class="k mono">Reset</div></div>
+          </div>
+        </div>
+        <div class="details rv">
+          <h4 class="mono">What it does</h4>
+          <ul>
+            <li>Anyone can run read-only queries across e-commerce, HR and finance data. <strong>Signed-in learners get a private copy of the whole database</strong> where <code>INSERT</code>, <code>CREATE</code>, triggers and procedures all work — and Reset restores it in about 10 seconds.</li>
+            <li>Exercises are checked against the real database: query results are compared to the solution's, DML runs inside a transaction that's rolled back, DDL is inspected.</li>
+            <li>Sessions survive between runs, so you can <code>START TRANSACTION</code> in one and <code>ROLLBACK</code> in the next, with a live "transaction open" indicator.</li>
+            <li>Separate layouts for desktop, tablet and phone. Friendly hints for the errors that trip people up, like <code>ONLY_FULL_GROUP_BY</code> and error 1093.</li>
+          </ul>
+          <h4 class="mono" style="margin-top:10px">Built with</h4>
+          <div class="chips"><span class="chip">Go</span><span class="chip">MySQL 8</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">CodeMirror 6</span><span class="chip">Zustand</span><span class="chip">TanStack Virtual</span></div>
+          <div class="links">
+            <a href="https://github.com/darshan260802/sql-playground" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 Claude Dash -->
+    <article class="project" id="p-claude">
+      <div class="p-head rv">
+        <div><div class="mono">02 · npm CLI · Aug 2026</div><h3>Claude Dash</h3></div>
+        <p class="tag">See what your Claude Code sessions actually cost — and replay any of them, thinking and tool calls included.</p>
+      </div>
+      <div class="p-body flip">
+        <div class="media rv">
+          <div class="frame">
+            <div class="chrome"><i></i><i></i><i></i><span>localhost · claude-dash</span></div>
+            <img src="assets/claude-dash.jpg" alt="Claude Dash dashboard showing total cost, tokens, cache hit rate and a cost-over-time chart" width="1600" height="792" loading="lazy">
+          </div>
+          <div class="stats">
+            <div><div class="v">2.1.3</div><div class="k mono">On npm</div></div>
+            <div><div class="v">12</div><div class="k mono">Pages</div></div>
+            <div><div class="v">0</div><div class="k mono">Bytes sent by default</div></div>
+          </div>
+        </div>
+        <div class="details rv">
+          <h4 class="mono">What it does</h4>
+          <ul>
+            <li>Reads the session logs Claude Code already writes to <code>~/.claude</code>. A file-watching indexer tails them, so the Live view updates as you work.</li>
+            <li><strong>Exact per-token cost</strong> from live model pricing, deduplicated across multi-block turns and forked or resumed sessions.</li>
+            <li>Full transcript replay — thinking, Bash output, Edit diffs, sub-agent threads — and full-text search across every session.</li>
+            <li>Optional sharing through a Cloudflare tunnel behind an 8-character code, scoped to the whole dashboard or one session. Constant-time checks, lockout after 10 misses.</li>
+          </ul>
+          <h4 class="mono" style="margin-top:10px">Built with</h4>
+          <div class="chips"><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Hono</span><span class="chip">chokidar</span><span class="chip">Recharts</span><span class="chip">Tailwind 4</span></div>
+          <div class="install"><span class="prompt">$</span><code>npx @darshanpatel2608/claude-dash@latest</code><button class="copy" type="button" data-copy="npx @darshanpatel2608/claude-dash@latest">Copy</button></div>
+          <div class="links">
+            <a href="https://www.npmjs.com/package/@darshanpatel2608/claude-dash" target="_blank" rel="noopener">npm ↗</a>
+            <a href="https://github.com/darshan260802/claude-dash" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 cursor-dash -->
+    <article class="project" id="p-cursor">
+      <div class="p-head rv">
+        <div><div class="mono">03 · npm CLI · Aug 2026</div><h3>cursor-dash</h3></div>
+        <p class="tag">Every Cursor chat, tool call and token, indexed read-only from the SQLite files Cursor keeps on disk.</p>
+      </div>
+      <div class="p-body">
+        <div class="media rv">
+          <div class="frame">
+            <div class="chrome"><i></i><i></i><i></i><span>127.0.0.1:7788 · overview</span></div>
+            <img src="assets/cursor-dash.jpg" alt="cursor-dash overview with session counts, token totals and a context-budget meter" width="1600" height="805" loading="lazy">
+          </div>
+          <div class="stats">
+            <div><div class="v">2.2.0</div><div class="k mono">On npm</div></div>
+            <div><div class="v">5</div><div class="k mono">Local sources</div></div>
+            <div><div class="v">0</div><div class="k mono">Writes</div></div>
+          </div>
+        </div>
+        <div class="details rv">
+          <h4 class="mono">What it does</h4>
+          <ul>
+            <li>Reads five local stores — session index, search DB, AI-authorship tracking, agent transcripts, workspace state — <strong>without writing to any of them</strong>. A missing source dims one panel, not the app.</li>
+            <li>Draws the context-window budget Cursor tracks but never shows — system prompt, tools, rules, MCP, history — as a stacked meter at three scales.</li>
+            <li>Every number carries its provenance: <code>measured</code>, <code>reported</code> or <code>estimated</code>. Unknown models read "unpriced", never $0.</li>
+            <li>No native dependencies: Node's built-in <code>node:sqlite</code> when present, a pure-WASM SQLite otherwise.</li>
+          </ul>
+          <h4 class="mono" style="margin-top:10px">Built with</h4>
+          <div class="chips"><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Node</span><span class="chip">node:sqlite</span><span class="chip">sql.js</span><span class="chip">Recharts</span></div>
+          <div class="install"><span class="prompt">$</span><code>npx @darshanpatel2608/cursor-dash@latest</code><button class="copy" type="button" data-copy="npx @darshanpatel2608/cursor-dash@latest">Copy</button></div>
+          <div class="links">
+            <a href="https://www.npmjs.com/package/@darshanpatel2608/cursor-dash" target="_blank" rel="noopener">npm ↗</a>
+            <a href="https://github.com/darshan260802/cursor-dash" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 Unloop -->
+    <article class="project" id="p-unloop">
+      <div class="p-head rv">
+        <div><div class="mono">04 · Offline PWA · Sep 2026</div><h3>Unloop</h3></div>
+        <p class="tag">Four tiny puzzle worlds for a five- or ten-minute break. No account, no streaks, no score.</p>
+      </div>
+      <div class="p-body flip">
+        <div class="media rv">
+          <div class="illo" style="background:#FAF7F0">
+            <svg viewBox="0 0 800 500" role="img" aria-labelledby="unTitle">
+              <title id="unTitle">Unloop's four puzzle worlds: Number Trail, Picross, Cargo Sort and Circuit</title>
+              <rect width="800" height="500" fill="#FAF7F0"/>
+              <!-- Number Trail -->
+              <g id="un-trail" transform="translate(40 40)">
+                <title>Number Trail</title>
+                <rect width="340" height="195" rx="18" fill="#fff" stroke="#E8E1D2"/>
+                <path d="M52 60 L130 60 L130 130 L210 130 L210 60 L288 60" fill="none" stroke="#554070" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+                <g font-family="Geist Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">
+                  <circle cx="52" cy="60" r="17" fill="#554070"/><text x="52" y="65" fill="#FAF7F0">1</text>
+                  <circle cx="130" cy="130" r="17" fill="#554070"/><text x="130" y="135" fill="#FAF7F0">2</text>
+                  <circle cx="210" cy="60" r="17" fill="#554070"/><text x="210" y="65" fill="#FAF7F0">3</text>
+                  <circle cx="288" cy="60" r="17" fill="#fff" stroke="#554070" stroke-width="3"/><text x="288" y="65" fill="#554070">4</text>
+                </g>
+                <text x="22" y="176" font-family="Geist, sans-serif" font-size="15" font-weight="500" fill="#242438">Number Trail</text>
+              </g>
+              <!-- Picross -->
+              <g id="un-picross" transform="translate(420 40)">
+                <title>Picross</title>
+                <rect width="340" height="195" rx="18" fill="#fff" stroke="#E8E1D2"/>
+                <g transform="translate(110 22)" fill="#7EAE8E">
+                  <rect x="0"  y="0"  width="22" height="22" rx="4" fill="#EEF3EE"/><rect x="26" y="0" width="22" height="22" rx="4"/><rect x="52" y="0" width="22" height="22" rx="4"/><rect x="78" y="0" width="22" height="22" rx="4"/><rect x="104" y="0" width="22" height="22" rx="4" fill="#EEF3EE"/>
+                  <rect x="0"  y="26" width="22" height="22" rx="4"/><rect x="26" y="26" width="22" height="22" rx="4" fill="#EEF3EE"/><rect x="52" y="26" width="22" height="22" rx="4"/><rect x="78" y="26" width="22" height="22" rx="4" fill="#EEF3EE"/><rect x="104" y="26" width="22" height="22" rx="4"/>
+                  <rect x="0"  y="52" width="22" height="22" rx="4"/><rect x="26" y="52" width="22" height="22" rx="4"/><rect x="52" y="52" width="22" height="22" rx="4"/><rect x="78" y="52" width="22" height="22" rx="4"/><rect x="104" y="52" width="22" height="22" rx="4"/>
+                  <rect x="0"  y="78" width="22" height="22" rx="4" fill="#EEF3EE"/><rect x="26" y="78" width="22" height="22" rx="4"/><rect x="52" y="78" width="22" height="22" rx="4" fill="#EEF3EE"/><rect x="78" y="78" width="22" height="22" rx="4"/><rect x="104" y="78" width="22" height="22" rx="4" fill="#EEF3EE"/>
+                </g>
+                <g font-family="Geist Mono, monospace" font-size="11" fill="#8A8477" text-anchor="end">
+                  <text x="100" y="38">3</text><text x="100" y="64">1 1 1</text><text x="100" y="90">5</text><text x="100" y="116">1 1</text>
+                </g>
+                <text x="22" y="176" font-family="Geist, sans-serif" font-size="15" font-weight="500" fill="#242438">Picross</text>
+              </g>
+              <!-- Cargo Sort -->
+              <g id="un-cargo" transform="translate(40 265)">
+                <title>Cargo Sort</title>
+                <rect width="340" height="195" rx="18" fill="#fff" stroke="#E8E1D2"/>
+                <g transform="translate(58 22)">
+                  <g><rect x="0" y="0" width="50" height="118" rx="10" fill="none" stroke="#D8D0BE" stroke-width="2"/><rect x="6" y="84" width="38" height="28" rx="6" fill="#D99E80"/><rect x="6" y="52" width="38" height="28" rx="6" fill="#D99E80"/><rect x="6" y="20" width="38" height="28" rx="6" fill="#554070"/></g>
+                  <g transform="translate(80 0)"><rect x="0" y="0" width="50" height="118" rx="10" fill="none" stroke="#D8D0BE" stroke-width="2"/><rect x="6" y="84" width="38" height="28" rx="6" fill="#7EAE8E"/><rect x="6" y="52" width="38" height="28" rx="6" fill="#554070"/></g>
+                  <g transform="translate(160 0)"><rect x="0" y="0" width="50" height="118" rx="10" fill="none" stroke="#D8D0BE" stroke-width="2"/><rect x="6" y="84" width="38" height="28" rx="6" fill="#7EAE8E"/><rect x="6" y="52" width="38" height="28" rx="6" fill="#7EAE8E"/><rect x="6" y="20" width="38" height="28" rx="6" fill="#D99E80"/></g>
+                </g>
+                <text x="22" y="176" font-family="Geist, sans-serif" font-size="15" font-weight="500" fill="#242438">Cargo Sort</text>
+              </g>
+              <!-- Circuit -->
+              <g id="un-circuit" transform="translate(420 265)">
+                <title>Circuit</title>
+                <rect width="340" height="195" rx="18" fill="#fff" stroke="#E8E1D2"/>
+                <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M60 40 H150 V100 H240" stroke="#D99E80"/>
+                  <path d="M60 130 H110 V70 H200 V40 H280" stroke="#554070" opacity=".9"/>
+                  <path d="M240 100 H280 V130" stroke="#D8D0BE" stroke-dasharray="2 12"/>
+                </g>
+                <circle cx="60" cy="40" r="10" fill="#D99E80"/><circle cx="240" cy="100" r="10" fill="#fff" stroke="#D99E80" stroke-width="4"/>
+                <circle cx="60" cy="130" r="10" fill="#554070"/><circle cx="280" cy="40" r="10" fill="#554070"/>
+                <circle cx="280" cy="130" r="10" fill="#fff" stroke="#7EAE8E" stroke-width="4"/>
+                <text x="22" y="176" font-family="Geist, sans-serif" font-size="15" font-weight="500" fill="#242438">Circuit</text>
+              </g>
+            </svg>
+          </div>
+          <p class="caption">The four worlds, drawn in Unloop's own palette. Play one, or let it shuffle a session for you.</p>
+          <div class="stats">
+            <div><div class="v">4</div><div class="k mono">Puzzle worlds</div></div>
+            <div><div class="v">5/10</div><div class="k mono">Minute breaks</div></div>
+            <div><div class="v">0</div><div class="k mono">Servers</div></div>
+          </div>
+        </div>
+        <div class="details rv">
+          <h4 class="mono">What it does</h4>
+          <ul>
+            <li>An installable, <strong>offline-first Angular PWA</strong>. The service worker prefetches every lazy-loaded game, so after one visit the whole thing works on a plane.</li>
+            <li>Number Trail, Picross, Cargo Sort and Circuit — played one at a time or as a shuffled break. Difficulty starts gentle and only rises after unassisted wins.</li>
+            <li>The clock counts active play only and pauses when the tab is hidden. Hints, undo, skip and finish carry no penalty.</li>
+            <li>No account, backend, ads, ranks or streaks. Preferences, the game in progress and your last 100 sessions live in browser storage.</li>
+          </ul>
+          <h4 class="mono" style="margin-top:10px">Built with</h4>
+          <div class="chips"><span class="chip">Angular 22</span><span class="chip">TypeScript</span><span class="chip">Service Worker</span><span class="chip">Less</span><span class="chip">Bun</span></div>
+          <div class="links">
+            <a href="https://github.com/darshan260802/unloop" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 Drive Gallery -->
+    <article class="project" id="p-drive">
+      <div class="p-head rv">
+        <div><div class="mono">05 · Web app · Jan 2026</div><h3>Drive Gallery</h3></div>
+        <p class="tag">Paste a Google Drive folder link, get back a gallery worth sending to people.</p>
+      </div>
+      <div class="p-body">
+        <div class="media rv">
+          <div class="illo" style="background:#121214">
+            <svg viewBox="0 0 800 500" role="img" aria-labelledby="dgTitle">
+              <title id="dgTitle">A Drive folder link turning into a photo gallery with folders, a lightbox and downloads</title>
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4a8c"/><stop offset="1" stop-color="#8f9cff"/></linearGradient>
+                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8c4a3b"/><stop offset="1" stop-color="#f0a37f"/></linearGradient>
+                <linearGradient id="g3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#245a44"/><stop offset="1" stop-color="#7fd1a3"/></linearGradient>
+                <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c3b8c"/><stop offset="1" stop-color="#c69cff"/></linearGradient>
+                <linearGradient id="g5" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#806b2a"/><stop offset="1" stop-color="#f2d377"/></linearGradient>
+              </defs>
+              <rect width="800" height="500" fill="#121214"/>
+              <!-- input -->
+              <g id="dg-input">
+                <title>Step 1: paste a Drive folder link</title>
+                <rect x="40" y="36" width="720" height="52" rx="12" fill="#1c1c20" stroke="#2c2c33"/>
+                <text x="62" y="68" font-family="Geist Mono, monospace" font-size="14" fill="#9a9aa4">drive.google.com/drive/folders/1aB…</text>
+                <rect x="620" y="44" width="130" height="36" rx="9" fill="#8f9cff"/>
+                <text x="685" y="67" text-anchor="middle" font-family="Geist, sans-serif" font-size="14" font-weight="600" fill="#121214">Create link</text>
+              </g>
+              <!-- breadcrumb -->
+              <text x="40" y="126" font-family="Geist, sans-serif" font-size="13" fill="#9a9aa4">Trip 2025  ›  <tspan fill="#ecebe5">Day 2</tspan></text>
+              <g font-family="Geist, sans-serif" font-size="12" fill="#ecebe5">
+                <rect x="560" y="108" width="96" height="28" rx="8" fill="#1c1c20" stroke="#2c2c33"/><text x="576" y="126">▸ Videos</text>
+                <rect x="664" y="108" width="96" height="28" rx="8" fill="#1c1c20" stroke="#2c2c33"/><text x="680" y="126">↓ Download</text>
+              </g>
+              <!-- grid -->
+              <g id="dg-grid">
+                <title>Step 2: a gallery grid with lightbox and video</title>
+                <rect x="40"  y="152" width="230" height="150" rx="10" fill="url(#g1)"/>
+                <rect x="285" y="152" width="230" height="150" rx="10" fill="url(#g2)"/>
+                <rect x="530" y="152" width="230" height="150" rx="10" fill="url(#g3)"/>
+                <rect x="40"  y="316" width="230" height="150" rx="10" fill="url(#g4)"/>
+                <rect x="285" y="316" width="230" height="150" rx="10" fill="url(#g5)"/>
+                <rect x="530" y="316" width="230" height="150" rx="10" fill="url(#g1)" opacity=".75"/>
+                <!-- play badge -->
+                <circle cx="400" cy="391" r="24" fill="rgba(0,0,0,.45)"/><path d="M392 379 L412 391 L392 403Z" fill="#fff"/>
+                <!-- hills on a couple -->
+                <path d="M40 302 L110 240 L160 280 L210 230 L270 290 L270 302Z" fill="rgba(0,0,0,.22)"/>
+                <path d="M530 302 L600 250 L650 285 L700 245 L760 280 L760 302Z" fill="rgba(0,0,0,.2)"/>
+                <circle cx="700" cy="190" r="14" fill="rgba(255,255,255,.55)"/>
+              </g>
+            </svg>
+          </div>
+          <p class="caption">How it works, sketched: a folder link in, a browsable gallery out.</p>
+        </div>
+        <div class="details rv">
+          <h4 class="mono">What it does</h4>
+          <ul>
+            <li>Turns a Google Drive folder into <strong>a short gallery link</strong> that opens as a real gallery instead of a file list.</li>
+            <li>Subfolders become breadcrumbs. Photos open in a lightbox, videos play inline, and anything can be downloaded in one click.</li>
+            <li>Loads big folders page by page through the Drive API, cached with TanStack Query so going back doesn't refetch.</li>
+          </ul>
+          <h4 class="mono" style="margin-top:10px">Built with</h4>
+          <div class="chips"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Material UI</span><span class="chip">TanStack Query</span><span class="chip">Firebase</span><span class="chip">Vercel</span></div>
+          <div class="links">
+            <a class="live" href="https://drive-gallary.vercel.app" target="_blank" rel="noopener">Open the live app ↗</a>
+            <a href="https://github.com/darshan260802/drive-gallary" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="sec" id="experience">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="mono muted">Day job</div><h2>Where I've worked</h2></div>
+      <div class="mono">Jan 2023 — now</div>
+    </div>
+    <div class="xp">
+      <div class="xp-row rv">
+        <div><div class="when mono">Dec 2024 — Present</div><h3>Anblicks Inc.</h3><div class="role">SDE-II, Engineering &amp; AI</div></div>
+        <ul>
+          <li>Own end-to-end delivery of customer onboarding and document workflows in React and TypeScript for an enterprise dealership management system.</li>
+          <li>Built an e-signature document-preparation module that automated contract generation and cut manual paperwork.</li>
+          <li>Designed and shipped a Smart CRM dashboard that pulls a salesperson's day into one actionable view.</li>
+          <li>Wired the frontend to backend services for real-time dealership data sync and reliable document-workflow state.</li>
+        </ul>
+      </div>
+      <div class="xp-row rv">
+        <div><div class="when mono">Jan 2023 — Nov 2024</div><h3>WebOccult Technologies</h3><div class="role">Frontend Engineer</div></div>
+        <ul>
+          <li>Built production Angular and React applications with TypeScript, Redux and RxJS, with shared pieces reused across products.</li>
+          <li>Published NPM packages — <code>angular-video-controller</code> and <code>@darshanpatel2608/human-body-react</code> — to standardise UI patterns across teams.</li>
+          <li>Turned Figma into responsive, accessible interfaces alongside designers and PMs; lazy loading and modular state for performance.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="side-grid">
+      <div class="panel rv">
+        <h4 class="mono">On npm</h4>
+        <a class="pkg" href="https://www.npmjs.com/package/@darshanpatel2608/claude-dash" target="_blank" rel="noopener"><span>@darshanpatel2608/claude-dash</span><span class="ver">v2.1.3</span></a>
+        <a class="pkg" href="https://www.npmjs.com/package/@darshanpatel2608/cursor-dash" target="_blank" rel="noopener"><span>@darshanpatel2608/cursor-dash</span><span class="ver">v2.2.0</span></a>
+        <a class="pkg" href="https://www.npmjs.com/package/@darshanpatel2608/human-body-react" target="_blank" rel="noopener"><span>@darshanpatel2608/human-body-react</span><span class="ver">v1.2.9</span></a>
+        <a class="pkg" href="https://www.npmjs.com/package/angular-video-controller" target="_blank" rel="noopener"><span>angular-video-controller</span><span class="ver">v1.1.7</span></a>
+      </div>
+      <div class="panel rv">
+        <h4 class="mono">Tools I reach for</h4>
+        <div class="stack-groups">
+          <div><span class="mono">Frontend</span><p>React, Angular, TypeScript, Redux, RxJS, Tailwind, Electron</p></div>
+          <div><span class="mono">Backend</span><p>Node.js, NestJS, Hono, Go, Socket.IO, REST</p></div>
+          <div><span class="mono">Data</span><p>MySQL, PostgreSQL, SQLite, Firebase</p></div>
+          <div><span class="mono">Education</span><p>B.Tech Computer Engineering, GTU — 2023, CGPA 8.29</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="mono muted rv">Say hello</div>
+    <a class="big rv" href="mailto:darshanpatel2608ce@gmail.com">darshanpatel2608ce<em>@</em>gmail.com</a>
+    <div class="cta rv">
+      <button class="btn primary" type="button" data-copy="darshanpatel2608ce@gmail.com">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/darshan-patel-2608" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/darshan260802" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="assets/darshan-patel-resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    </div>
+    <div class="foot mono">
+      <span>© 2026 Darshan Patel · Ahmedabad</span>
+      <nav aria-label="Footer"><a href="#approach">Approach</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#top">Top ↑</a></nav>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="toast mono" id="toast" role="status" aria-live="polite">Copied</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  // theme toggle
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("dp-theme", next); } catch (e) {}
+  });
+
+  // header border once scrolled
+  var top = document.getElementById("top");
+  var onScroll = function () { top.classList.toggle("scrolled", window.scrollY > 8); };
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // copy buttons
+  var toast = document.getElementById("toast"), tId;
+  function flash(msg) {
+    toast.textContent = msg; toast.classList.add("on");
+    clearTimeout(tId); tId = setTimeout(function () { toast.classList.remove("on"); }, 1600);
+  }
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.getAttribute("data-copy");
+      var done = function () { flash("Copied: " + text); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () { flash(text); });
+      else {
+        var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) { flash(text); }
+        ta.remove();
+      }
+    });
+  });
+
+  // SQL Playground screenshot tabs
+  var shot = document.getElementById("sqlShot"), url = document.getElementById("sqlUrl");
+  var tabs = document.querySelectorAll('.shots-tabs [role="tab"]');
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      tabs.forEach(function (o) { o.setAttribute("aria-selected", o === t ? "true" : "false"); });
+      shot.src = t.dataset.src; shot.alt = t.dataset.alt; url.textContent = t.dataset.url;
+    });
+  });
+
+  // whole index row is clickable
+  document.querySelectorAll(".index tr[data-go]").forEach(function (tr) {
+    tr.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      document.getElementById(tr.dataset.go).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  });
+
+  // reveal on scroll
+  var els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
